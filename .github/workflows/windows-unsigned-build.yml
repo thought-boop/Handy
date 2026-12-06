@@ -1,0 +1,32 @@
+name: "Windows Build (unsigned)"
+
+# Builds an unsigned Windows x64 installer (.exe + .msi) for this fork and
+# keeps it as a downloadable artifact for 30 days. Upstream's build workflows
+# sign with Azure Trusted Signing and a Tauri updater key; this fork has
+# neither, so the build overrides two tauri.conf.json settings for CI only:
+#   - bundle.windows.signCommand -> removed (trusted-signing-cli isn't installed)
+#   - bundle.createUpdaterArtifacts -> false (no TAURI_SIGNING_PRIVATE_KEY)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths-ignore:
+      - "**.md"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: "windows-latest"
+      target: "x86_64-pc-windows-msvc"
+      build-args: '--config {"bundle":{"createUpdaterArtifacts":false,"windows":{"signCommand":null}}}'
+      sign-binaries: false
+      upload-artifacts: true
+      asset-prefix: "windows-unsigned"
