@@ -81,6 +81,14 @@
   --dark-color-wordmark: var(--dark-color-logo-primary);
   --dark-color-wordmark-stroke: var(--dark-color-text);
 
+  /* Spokewise funnel mark gradient (SDG palette): muted on light, bright on dark. */
+  --light-color-brand-1: #2a9d8f;
+  --light-color-brand-2: #4a8fc4;
+  --light-color-brand-3: #2f5fa8;
+  --dark-color-brand-1: #19c99a;
+  --dark-color-brand-2: #2fe0f0;
+  --dark-color-brand-3: #2b6cf6;
+
   /* Mascot outline and face; dark mode uses the background, not muddy plum. */
   --light-color-mascot-line: var(--light-color-logo-stroke);
   --dark-color-mascot-line: var(--dark-color-background);
@@ -148,6 +156,9 @@
   --color-wordmark: var(--light-color-wordmark);
   --color-wordmark-stroke: var(--light-color-wordmark-stroke);
   --color-mascot-line: var(--light-color-mascot-line);
+  --color-brand-1: var(--light-color-brand-1);
+  --color-brand-2: var(--light-color-brand-2);
+  --color-brand-3: var(--light-color-brand-3);
   --color-moss-wash: var(--light-color-moss-wash);
   --color-warning-wash: var(--light-color-warning-wash);
   --color-error-wash: var(--light-color-error-wash);
@@ -186,6 +197,9 @@
     --color-wordmark: var(--dark-color-wordmark);
     --color-wordmark-stroke: var(--dark-color-wordmark-stroke);
     --color-mascot-line: var(--dark-color-mascot-line);
+    --color-brand-1: var(--dark-color-brand-1);
+    --color-brand-2: var(--dark-color-brand-2);
+    --color-brand-3: var(--dark-color-brand-3);
     --color-moss-wash: var(--dark-color-moss-wash);
     --color-warning-wash: var(--dark-color-warning-wash);
     --color-error-wash: var(--dark-color-error-wash);
@@ -219,6 +233,9 @@
   --color-wordmark: var(--light-color-wordmark);
   --color-wordmark-stroke: var(--light-color-wordmark-stroke);
   --color-mascot-line: var(--light-color-mascot-line);
+  --color-brand-1: var(--light-color-brand-1);
+  --color-brand-2: var(--light-color-brand-2);
+  --color-brand-3: var(--light-color-brand-3);
   --color-moss-wash: var(--light-color-moss-wash);
   --color-warning-wash: var(--light-color-warning-wash);
   --color-error-wash: var(--light-color-error-wash);
@@ -241,6 +258,9 @@
   --color-wordmark: var(--dark-color-wordmark);
   --color-wordmark-stroke: var(--dark-color-wordmark-stroke);
   --color-mascot-line: var(--dark-color-mascot-line);
+  --color-brand-1: var(--dark-color-brand-1);
+  --color-brand-2: var(--dark-color-brand-2);
+  --color-brand-3: var(--dark-color-brand-3);
   --color-moss-wash: var(--dark-color-moss-wash);
   --color-warning-wash: var(--dark-color-warning-wash);
   --color-error-wash: var(--dark-color-error-wash);

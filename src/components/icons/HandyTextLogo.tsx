@@ -1,8 +1,9 @@
 import { APP_NAME } from "@/lib/brand";
+import SpokewiseMark from "./SpokewiseMark";
 
 /**
- * The Spokewise wordmark. Kept under its old file and component name so the
- * places that draw it don't change; Handy's drawn wordmark was replaced here.
+ * The Spokewise logo: the SDG funnel mark beside the name. Kept under its old
+ * file and component name so the places that draw it don't change.
  */
 const HandyTextLogo = ({
   width,
@@ -18,21 +19,21 @@ const HandyTextLogo = ({
       width={width}
       height={height}
       className={className}
-      viewBox="0 0 930 240"
+      viewBox="0 0 530 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label={APP_NAME}
     >
+      <SpokewiseMark width={186} height={96} />
       <text
-        x="465"
-        y="175"
-        textAnchor="middle"
-        className="logo-primary"
+        x="198"
+        y="70"
+        className="fill-text"
         style={{ fontFamily: "var(--font-display)" }}
-        fontSize="170"
+        fontSize="62"
         fontWeight="700"
-        letterSpacing="-4"
+        letterSpacing="-1"
       >
         {APP_NAME}
       </text>
