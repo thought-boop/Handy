@@ -1465,15 +1465,24 @@ fn self_update_possible() -> bool {
     true
 }
 
+/// Spokewise has no update feed of its own yet, and Handy's upstream feed would
+/// offer Handy builds signed with Handy's key. Until Spokewise publishes its own
+/// signed releases, update checks are always off (the setting shows as locked).
+const SPOKEWISE_UPDATE_FEED_AVAILABLE: bool = false;
+
 /// Update checks are forced off (without touching the persisted setting) when
+/// this build has no update feed (`SPOKEWISE_UPDATE_FEED_AVAILABLE`), when
 /// `HANDY_DISABLE_UPDATER` is set — e.g. by the Nix package, since self-update
 /// can't work against an immutable /nix/store install — or when this build
 /// cannot install its own update (see `linux_self_update_possible`).
 pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
     static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
-    *IS_UPDATER_DISABLED
-        .get_or_init(|| utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible())
+    *IS_UPDATER_DISABLED.get_or_init(|| {
+        !SPOKEWISE_UPDATE_FEED_AVAILABLE
+            || utils::env_flag_enabled("HANDY_DISABLE_UPDATER")
+            || !self_update_possible()
+    })
 }
 
 /// Effective updater state: the user's stored preference, overridden to `false`

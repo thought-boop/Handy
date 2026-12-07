@@ -1,3 +1,5 @@
+> **Spokewise** is an SDG product built on [Handy](https://github.com/cjpais/Handy) by CJ Pais, used under the MIT License (see [LICENSE](LICENSE)). The rest of this README is Handy's and still describes Handy.
+
 # Handy
 
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/WVBeWsNXK4)
